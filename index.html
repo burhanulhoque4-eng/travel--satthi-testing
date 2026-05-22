@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Satthii - India Budget Trip Planner</title>
+  <meta name="description" content="Travel Satthii - Ultimate budget travel companion for India. Auto-plan trips, find cheapest transport combinations, explore offbeat gems, dodge tourist scams, learn regional phrases with voice playback, and track your travel wallet offline.">
+  
+  <!-- Premium stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="app-sidebar" id="app-sidebar-nav">
+      <div class="logo-container">
+        <span class="logo-icon">🕉️</span>
+        <span class="logo-text">Travel Satthii</span>
+      </div>
+      
+      <ul class="nav-links">
+        <li class="nav-item">
+          <button class="active" data-tab="dashboard" id="nav-btn-dashboard">
+            <span class="tab-icon">🏠</span> Dashboard
+          </button>
+        </li>
+        <li class="nav-item">
+          <button data-tab="planner" id="nav-btn-planner">
+            <span class="tab-icon">🎯</span> Auto Planner
+          </button>
+        </li>
+        <li class="nav-item">
+          <button data-tab="transport" id="nav-btn-transport">
+            <span class="tab-icon">🚌</span> Transport Hacks
+          </button>
+        </li>
+        <li class="nav-item">
+          <button data-tab="gems" id="nav-btn-gems">
+            <span class="tab-icon">💎</span> Offbeat Gems
+          </button>
+        </li>
+        <li class="nav-item">
+          <button data-tab="scams" id="nav-btn-scams">
+            <span class="tab-icon">🛡️</span> Scam Shield
+          </button>
+        </li>
+        <li class="nav-item">
+          <button data-tab="phrases" id="nav-btn-phrases">
+            <span class="tab-icon">🗣️</span> Voice Phrasebook
+          </button>
+        </li>
+        <li class="nav-item">
+          <button data-tab="tracker" id="nav-btn-tracker">
+            <span class="tab-icon">👛</span> Travel Wallet
+          </button>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <p>Made for Indian Budget Travel</p>
+        <p style="margin-top: 4px; font-size: 10px; opacity: 0.6;">Works 100% Offline</p>
+      </div>
+    </aside>
+
+    <!-- MOBILE STICKY BOTTOM BAR -->
+    <nav class="app-bottom-bar">
+      <button class="bottom-nav-item active" data-tab="dashboard" id="mob-btn-dashboard">
+        <span class="tab-icon">🏠</span>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="planner" id="mob-btn-planner">
+        <span class="tab-icon">🎯</span>
+        <span>Plan</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="transport" id="mob-btn-transport">
+        <span class="tab-icon">🚌</span>
+        <span>Transit</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="gems" id="mob-btn-gems">
+        <span class="tab-icon">💎</span>
+        <span>Gems</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="scams" id="mob-btn-scams">
+        <span class="tab-icon">🛡</span>
+        <span>Scams</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="phrases" id="mob-btn-phrases">
+        <span class="tab-icon">🗣</span>
+        <span>Phrases</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="tracker" id="mob-btn-tracker">
+        <span class="tab-icon">👛</span>
+        <span>Wallet</span>
+      </button>
+    </nav>
+
+    <!-- MAIN APP CONTENT AREA -->
+    <main class="app-content">
+
+      <!-- 1. DASHBOARD HUB SECTION -->
+      <section class="app-section fade-in" id="dashboard-section">
+        <div class="dashboard-grid">
+          
+          <div class="glass-card hero-box">
+            <h1 class="hero-title">Your Travel Satthii for India</h1>
+            <p class="hero-tagline">Explore Indian cities like a seasoned local. Plan instant budget itineraries, compare the cheapest local transport networks, dodge commercial scams, speak regional phrases like a native, and monitor your wallet offline.</p>
+            <div style="display: flex; gap: 14px;">
+              <button class="button-primary" style="width: auto; padding: 12px 24px;" onclick="document.getElementById('nav-btn-planner').click()">
+                🚀 Plan a New Trip
+              </button>
+              <button class="button-secondary" style="width: auto; padding: 12px 24px;" onclick="document.getElementById('nav-btn-scams').click()">
+                🛡️ View Scam Alerts
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-card dashboard-stats-card">
+            <div>
+              <div class="metric-label" style="text-align: left;">Wallet Status</div>
+              <h2 id="quick-wallet-title" style="font-size: 24px; margin-top: 6px; font-family: var(--font-family-display);">Local Sync Safe</h2>
+              <p style="font-size: 13px; color: var(--text-muted); margin-top: 8px;">Your expenses are automatically synced locally inside your browser's Sandboxed Database.</p>
+            </div>
+            <button class="button-secondary" style="margin-top: 20px; font-size: 13px;" onclick="document.getElementById('nav-btn-tracker').click()">
+              👛 Manage Expenses
+            </button>
+          </div>
+
+        </div>
+
+        <h3 class="quick-plan-heading">🔥 Popular Pre-Configured Budget Hacks</h3>
+        <div class="quick-plans-container">
+          
+          <div class="glass-card quick-plan-card" data-city="bangalore" data-budget="2500" data-days="2" id="quick-card-blr">
+            <div class="quick-city">Bangalore</div>
+            <div class="quick-cost">₹2,500</div>
+            <div class="quick-days">2-Day Backpack Trip</div>
+          </div>
+
+          <div class="glass-card quick-plan-card" data-city="delhi" data-budget="3000" data-days="3" id="quick-card-del">
+            <div class="quick-city">Delhi (NCR)</div>
+            <div class="quick-cost">₹3,000</div>
+            <div class="quick-days">3-Day Heritage Exploration</div>
+          </div>
+
+          <div class="glass-card quick-plan-card" data-city="varanasi" data-budget="1800" data-days="2" id="quick-card-vns">
+            <div class="quick-city">Varanasi</div>
+            <div class="quick-cost">₹1,800</div>
+            <div class="quick-days">2-Day Spiritual Budget Trail</div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 2. AUTO PLANNER SECTION -->
+      <section class="app-section hidden" id="planner-section">
+        <h2 class="section-title">AI Auto Budget Trip Planner</h2>
+        <p class="section-desc">Instantly calculate realistic expenditure ratios and daily activities tailored to your exact budget limits.</p>
+
+        <div class="glass-card" style="margin-bottom: 40px;" id="planner-form-container">
+          <form id="trip-planner-form">
+            <div class="form-group-row">
+              <div class="form-group">
+                <label for="plan-city">Select City</label>
+                <select id="plan-city">
+                  <option value="bangalore">Bangalore (Bengaluru)</option>
+                  <option value="delhi">Delhi (NCR)</option>
+                  <option value="mumbai">Mumbai</option>
+                  <option value="goa">Goa (Coastal Trail)</option>
+                  <option value="jaipur">Jaipur (Pink City)</option>
+                  <option value="varanasi">Varanasi (Kashi)</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="plan-budget">Total Budget (₹)</label>
+                <input type="number" id="plan-budget" value="2500" min="500" placeholder="e.g. 2500">
+              </div>
+
+              <div class="form-group">
+                <label for="plan-duration">Duration (Days)</label>
+                <input type="number" id="plan-duration" value="2" min="1" max="14">
+              </div>
+
+              <div class="form-group">
+                <label for="plan-style">Backpacking Style</label>
+                <select id="plan-style">
+                  <option value="solo">Solo Wanderer</option>
+                  <option value="friends">Backpacker Group</option>
+                  <option value="survival">Thrifty Hack (Strict)</option>
+                </select>
+              </div>
+            </div>
+            
+            <button type="submit" class="button-primary" id="generate-plan-btn">
+              ⚡ Generate Calibrated Budget Itinerary
+            </button>
+          </form>
+        </div>
+
+        <!-- PLANNER DYNAMIC RESULT PANEL -->
+        <div class="hidden fade-in" id="planner-result">
+          <div class="planner-result-header">
+            <div>
+              <h2 id="res-city-name">Bangalore</h2>
+              <div id="res-tagline">The Garden City & Tech Capital</div>
+            </div>
+            <div id="res-budget-style" style="text-align: right;">₹2500 • 2 Days • Solo</div>
+          </div>
+
+          <!-- Alert warnings when budget is extremely low -->
+          <div id="res-warnings" class="hidden"></div>
+
+          <div class="itinerary-grid">
+            
+            <div class="planner-sidebar">
+              
+              <div class="glass-card budget-breakdown-card">
+                <h3 style="margin-bottom: 20px; font-size: 18px; color: #fff;">📊 Cost Allocation Ratios</h3>
+                <div class="budget-breakdown-list">
+                  
+                  <div>
+                    <div class="breakdown-row">
+                      <span class="breakdown-cat">🏨 Stay (Hostel Dorm/Rooms)</span>
+                      <span class="breakdown-amt" id="breakdown-stay-val">₹0</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" id="progress-stay"></div></div>
+                  </div>
+
+                  <div>
+                    <div class="breakdown-row">
+                      <span class="breakdown-cat">🍲 Food (Street joints & Canteens)</span>
+                      <span class="breakdown-amt" id="breakdown-food-val">₹0</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" id="progress-food"></div></div>
+                  </div>
+
+                  <div>
+                    <div class="breakdown-row">
+                      <span class="breakdown-cat">🚌 Transport (Metro/Ordinary Bus)</span>
+                      <span class="breakdown-amt" id="breakdown-trans-val">₹0</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" id="progress-trans"></div></div>
+                  </div>
+
+                  <div>
+                    <div class="breakdown-row">
+                      <span class="breakdown-cat">🎟️ Sightseeing / Parks / Entry</span>
+                      <span class="breakdown-amt" id="breakdown-activities-val">₹0</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" id="progress-activities"></div></div>
+                  </div>
+
+                </div>
+
+                <button class="button-primary" id="load-wallet-btn" style="margin-top: 30px; font-size: 14px;">
+                  👛 Load planned costs into Travel Wallet
+                </button>
+              </div>
+
+              <div class="glass-card city-tips-box">
+                <h3 style="margin-bottom: 16px; font-size: 18px; color: #fff;">💡 Local Saver Tips</h3>
+                <ul id="res-city-tips"></ul>
+              </div>
+
+            </div>
+
+            <!-- Itinerary Timeline Output -->
+            <div class="timeline-container" id="itinerary-timeline"></div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. TRANSPORT HACKS SECTION -->
+      <section class="app-section hidden" id="transport-section">
+        <h2 class="section-title">Cheapest Transport Combinations</h2>
+        <p class="section-desc">Practical guide to saving up to 80% on inter-city and intra-city travel across India.</p>
+
+        <div class="transport-grid">
+          
+          <div class="glass-card transport-card">
+            <div class="trans-header">
+              <span class="trans-icon-bg">🚂</span>
+              <h3>Indian Railways Hacks</h3>
+            </div>
+            <ul class="trans-hacks-list">
+              <li><strong>Sleeper Class (SL)</strong> is the ultimate budget traveler's friend. It costs 1/3rd of 3AC and lets you interact with locals. Avoid traveling general unreserved coaches for long routes due to severe crowding.</li>
+              <li><strong>IRCTC Current Reservation:</strong> Check IRCTC app or site 3-4 hours before train departure (after chart preparation). You get left-over vacant berths with a flat 10-20% discount on tickets.</li>
+              <li><strong>UTS App Booking:</strong> Download the official UTS App by Indian Railways. You can book unreserved general train tickets directly on your phone, completely bypassing massive ticket counter lines.</li>
+            </ul>
+          </div>
+
+          <div class="glass-card transport-card">
+            <div class="trans-header">
+              <span class="trans-icon-bg">🚌</span>
+              <h3>State Road Transport Buses</h3>
+            </div>
+            <ul class="trans-hacks-list">
+              <li><strong>Ordinary State Buses:</strong> Every state has government bus fleets (e.g. KSRTC in Karnataka, MSRTC in Maharashtra, HRTC in Himachal). Choosing ordinary/express non-AC red buses over private Volvo sleepers saves 60-70% cash.</li>
+              <li><strong>State Bus Passes:</strong> In major metros like Bangalore or Delhi, buy a daily BMTC/DTC non-AC bus pass (₹50-₹70) for unlimited rides within city bounds.</li>
+              <li><strong>Direct Boarding:</strong> Try to board state buses directly from central bus stands (like Majestic in Bangalore or ISBT in Delhi) rather than using mid-way agent booths which inflate ticket prices.</li>
+            </ul>
+          </div>
+
+          <div class="glass-card transport-card">
+            <div class="trans-header">
+              <span class="trans-icon-bg">🚇</span>
+              <h3>City Metro & Rapid Transit</h3>
+            </div>
+            <ul class="trans-hacks-list">
+              <li><strong>Tourist Cards:</strong> Cities like Delhi offer 1-day (₹150) and 3-day (₹500) unlimited metro cards which include a small refundable security deposit. Great if you plan massive cross-city sightseeing.</li>
+              <li><strong>Namma Metro App (Bangalore):</strong> Buy mobile QR tickets directly using WhatsApp or the official Namma Metro app to enjoy a 5% discount and completely skip token booth lines.</li>
+              <li><strong>Mumbai Local Trains:</strong> Purchase first-class tickets only during high-rush hours, otherwise standard second-class ticket prices are virtually free (₹5 to ₹20) for most travel lengths.</li>
+            </ul>
+          </div>
+
+          <div class="glass-card transport-card">
+            <div class="trans-header">
+              <span class="trans-icon-bg">🛺</span>
+              <h3>Rickshaw & First-Mile Logistics</h3>
+            </div>
+            <ul class="trans-hacks-list">
+              <li><strong>Shared Autos:</strong> In regions like suburbs of Mumbai, Delhi, UP, and Jaipur, look for shared autos standing at key metro nodes. They drop passengers along fixed routes for just ₹10-₹30 per seat.</li>
+              <li><strong>Meter Apps:</strong> In Bangalore/Kerala, drivers may refuse meters. Use apps like **Namma Yatri**, **Ola Auto**, or **Uber Auto** to check the standard price or book directly without getting ripped off.</li>
+              <li><strong>Establish Fares:</strong> If taking an e-rickshaw or street auto without a meter, **always** negotiate and fix the final fare BEFORE your foot enters the vehicle.</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 4. HIDDEN GEMS SECTION -->
+      <section class="app-section hidden" id="gems-section">
+        <div class="filter-bar">
+          <div>
+            <h2 class="section-title">Local Hidden Places</h2>
+            <p class="section-desc" style="margin-bottom: 0;">Explore free or highly budget-friendly offbeat gems hidden from typical tourist guides.</p>
+          </div>
+          <div>
+            <label for="gem-city-filter" style="font-size: 13px; color: var(--text-muted); margin-right: 8px;">Filter City:</label>
+            <select id="gem-city-filter" class="custom-select">
+              <option value="all">All Cities</option>
+              <option value="bangalore">Bangalore</option>
+              <option value="delhi">Delhi</option>
+              <option value="mumbai">Mumbai</option>
+              <option value="goa">Goa</option>
+              <option value="jaipur">Jaipur</option>
+              <option value="varanasi">Varanasi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="gems-grid" id="gems-grid"></div>
+      </section>
+
+      <!-- 5. SCAM ALERTS SECTION -->
+      <section class="app-section hidden" id="scams-section">
+        <div class="filter-bar">
+          <div>
+            <h2 class="section-title">Tourist Scam Shield</h2>
+            <p class="section-desc" style="margin-bottom: 0;">Real-time scam alert board containing exact warning scenarios and escape routes.</p>
+          </div>
+          <div>
+            <label for="scam-city-filter" style="font-size: 13px; color: var(--text-muted); margin-right: 8px;">Filter City:</label>
+            <select id="scam-city-filter" class="custom-select">
+              <option value="all">All Cities</option>
+              <option value="delhi">Delhi</option>
+              <option value="bangalore">Bangalore</option>
+              <option value="goa">Goa</option>
+              <option value="jaipur">Jaipur</option>
+              <option value="varanasi">Varanasi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="scams-grid" id="scams-grid" style="margin-top: 30px;"></div>
+      </section>
+
+      <!-- 6. OFFLINE PHRASES SECTION -->
+      <section class="app-section hidden" id="phrases-section">
+        <div class="phrases-header">
+          <div>
+            <h2 class="section-title">Voice Emergency Phrasebook</h2>
+            <p class="section-desc" style="margin-bottom: 0;">Essential expressions translated to regional Indian languages with audio speech synthesizer.</p>
+          </div>
+          
+          <div style="display: flex; gap: 14px;">
+            <div class="form-group" style="gap: 4px;">
+              <label for="phrase-lang-select" style="font-size: 12px; color: var(--text-muted);">Select Language</label>
+              <select id="phrase-lang-select" class="custom-select">
+                <option value="hi">Hindi (North/Central India)</option>
+                <option value="kn">Kannada (Bangalore/Karnataka)</option>
+                <option value="ta">Tamil (Chennai/Tamil Nadu)</option>
+                <option value="mr">Marathi (Mumbai/Maharashtra)</option>
+                <option value="bn">Bengali (Kolkata/West Bengal)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="phrases-type-tabs" style="margin-bottom: 30px;">
+          <button class="phrase-type-tab active" data-type="emergency">⚠️ Emergency & Safety</button>
+          <button class="phrase-type-tab" data-type="transport">🚌 Transit & Directions</button>
+          <button class="phrase-type-tab" data-type="bargaining">🛍️ Bargaining & Shopping</button>
+        </div>
+
+        <div class="phrases-list-container" id="phrases-list"></div>
+      </section>
+
+      <!-- 7. DIGITAL EXPENSE WALLET (BUDGET TRACKER) -->
+      <section class="app-section hidden" id="tracker-section">
+        <h2 class="section-title">Digital Travel Wallet</h2>
+        <p class="section-desc">Track and monitor your local expenses offline. Perfect for ensuring you stay strict to your plan.</p>
+
+        <!-- Metric summaries -->
+        <div class="tracker-header-grid">
+          
+          <div class="glass-card tracker-metric-card">
+            <div class="metric-label">Total Spent</div>
+            <div class="metric-val text-success" id="tracker-spent">₹0</div>
+          </div>
+
+          <div class="glass-card tracker-metric-card">
+            <div class="metric-label">Remaining Balance</div>
+            <div class="metric-val" id="tracker-balance">₹0</div>
+          </div>
+
+          <div class="glass-card tracker-metric-card">
+            <div class="metric-label">Assigned Limit</div>
+            <div class="metric-val" id="tracker-limit" style="color: #fff;">₹3000</div>
+          </div>
+
+        </div>
+
+        <!-- Limit Progress Meter -->
+        <div class="glass-card tracker-bar-card">
+          <div style="font-weight: 600; margin-bottom: 10px; font-size: 14px;">Total Budget Limit Consumption</div>
+          <div class="progress-track" style="height: 12px; border-radius: 6px;">
+            <div class="progress-fill" id="tracker-progress-fill" style="width: 0%; border-radius: 6px; background-color: var(--accent-neon-teal);"></div>
+          </div>
+          <div class="tracker-bar-labels">
+            <span>0% Spent</span>
+            <span>100% Target Met</span>
+          </div>
+        </div>
+
+        <!-- Form and List Container -->
+        <div class="tracker-main-layout">
+          
+          <div class="glass-card expense-form-box">
+            <h3>📝 Log New Expense</h3>
+            <form id="expense-form">
+              <div class="form-group">
+                <label for="exp-name">Item / Service Name</label>
+                <input type="text" id="exp-name" placeholder="e.g. Vidyarthi Bhavan Dosa" required>
+              </div>
+
+              <div class="form-group">
+                <label for="exp-amount">Amount (₹)</label>
+                <input type="number" id="exp-amount" min="1" placeholder="e.g. 80" required>
+              </div>
+
+              <div class="form-group">
+                <label for="exp-category">Category</label>
+                <select id="exp-category">
+                  <option value="food">🍲 Food & Beverage</option>
+                  <option value="stay">🏨 Stay & Hotel</option>
+                  <option value="transport">🚌 Public Transport</option>
+                  <option value="activities">🎟️ Sightseeing / Entry</option>
+                  <option value="misc">🛍️ Miscellaneous</option>
+                </select>
+              </div>
+
+              <button type="submit" class="button-primary" style="margin-top: 10px;">
+                ➕ Log Local Expense
+              </button>
+            </form>
+
+            <div class="tracker-actions">
+              <button class="button-secondary" id="set-limit-btn" style="flex: 1; font-size: 12px; padding: 10px;">
+                ⚙️ Set Limit
+              </button>
+              <button class="button-danger" id="reset-tracker-btn" style="flex: 1; font-size: 12px; padding: 10px;">
+                🗑️ Clear Wallet
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-card expenses-list-box">
+            <h3>📋 Expense Log History</h3>
+            <div class="expenses-list-container" id="expenses-list"></div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- LOAD BUSINESS & UI CONTROLLERS -->
+  <script src="js/data.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
